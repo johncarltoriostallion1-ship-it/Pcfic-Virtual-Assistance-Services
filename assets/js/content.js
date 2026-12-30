@@ -116,7 +116,7 @@
   var logoImg = function (c, alt) {
     var u = safeUrl(c.logo_url);
     return u ? '<img src="' + esc(u) + '" alt="' + (alt === "" ? "" : esc(c.name) + ' logo') + '" loading="lazy">'
-             : '<span style="font-weight:800;color:var(--navy);font-size:1.1rem;padding:6px;text-align:center">' + esc(short(c)) + "</span>";
+             : '<span style="position:relative;font-weight:800;color:var(--navy);font-size:1.1rem;padding:6px;text-align:center">' + esc(short(c)) + "</span>";
   };
   var workTile = function (c, src, cap) {
     return '<div class="work reveal in" data-cat="' + esc(c.slug) + '"><img src="' + esc(src) + '" alt="' + esc(c.name) +
