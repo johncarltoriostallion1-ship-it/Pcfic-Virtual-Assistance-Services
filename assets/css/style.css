@@ -1063,6 +1063,54 @@ html.vid-lock{overflow:hidden}
 .fb-solo .fb-points svg{width:30px;height:30px;padding:7px;border-radius:50%;background:rgba(141,182,255,.18);color:#8DB6FF}
 @media (max-width:700px){.fb-mark{width:56px;height:56px;border-radius:16px}.fb-solo .fb-points li{font-size:.82rem}}
 
+/* ===================== Email Inquiry buttons ===================== */
+.btn-email svg{width:20px;height:20px;flex-shrink:0}
+.cta-pair{display:flex;flex-wrap:wrap;gap:12px}
+.free-box .cta-pair{grid-column:1/-1;position:relative}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px}
+.hero .hero-ctas{flex-direction:column;gap:14px}
+.hero .hero-ctas .btn{width:264px;justify-content:center}
+.hero .hero-ctas .text-link{margin-top:10px}
+.cta-box .btn-email+.btn-ghost{border-color:transparent;padding-block:8px}
+.nav .btn-email{width:44px;height:44px;padding:0;justify-content:center;flex-shrink:0;margin-left:6px;color:#fff!important;background:rgba(255,255,255,.16)!important}
+.nav .btn-email span{display:none}
+.nav .btn-email:hover{background:rgba(255,255,255,.3)!important}
+.header.solid .nav .btn-email,.header.light .nav .btn-email{color:var(--blue)!important;background:var(--sky)!important}
+.nav a{white-space:nowrap}
+.mail-float{position:fixed;right:33px;bottom:102px;z-index:200;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--blue);border:1px solid var(--line);box-shadow:0 12px 26px -10px rgba(10,31,68,.45);transition:all .3s var(--ease)}
+.mail-float svg{width:22px;height:22px}
+.mail-float:hover{background:var(--blue);color:#fff;transform:scale(1.06)}
+.form-card .btn-email{margin-top:12px}
+.mail-sheet{margin:auto;width:min(380px,90vw);border:0;border-radius:24px;padding:36px 30px 26px;background:#fff;color:var(--navy);text-align:center;box-shadow:0 40px 80px -20px rgba(10,31,68,.5)}
+.mail-sheet::backdrop{background:rgba(6,18,44,.6)}
+.mail-sheet h3{font-size:1.3rem;margin-bottom:6px}
+.mail-sheet p{font-size:.92rem;margin-bottom:22px}
+.mail-sheet .btn{width:100%;justify-content:center;margin-bottom:10px}
+.mail-sheet .ms-close,.mail-sheet .ms-copy{background:none;border:0;font-family:inherit;cursor:pointer;color:var(--muted)}
+.mail-sheet .ms-close{position:absolute;right:12px;top:10px;width:40px;height:40px;font-size:1.6rem;line-height:1}
+.mail-sheet .ms-copy{padding:12px 8px 4px;font-size:.84rem;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+@media (min-width:901px) and (max-height:980px){
+  .hero{padding:96px 0 64px}
+  .hero-main{padding:0 0 20px}
+  .hero .seal{width:112px;height:112px;margin-bottom:16px}
+  .hero .seal-mark{width:68px;height:68px}
+  .hero h1{font-size:clamp(2.4rem,7vh,3.4rem);margin-bottom:14px}
+  .hero .hero-tag{margin-top:0}
+  .hero .lead{margin-bottom:20px}
+}
+@media (min-width:901px) and (max-width:1180px){.nav{gap:0}.nav>a:not(.btn){padding:10px;letter-spacing:.1em}.nav .btn-wa{padding:12px 16px}}
+@media (max-width:900px){
+  .nav .btn-email{width:auto;height:auto;padding:14px 22px;margin:12px 0 0;color:var(--blue)!important;background:var(--sky)!important}
+  .nav .btn-email span{display:inline}
+  .menu-open .mail-float{display:none}
+}
+@media (max-width:700px){
+  .mail-float{right:18px;bottom:76px;width:44px;height:44px}
+  .ph .hero-ctas .btn{width:264px;justify-content:center}
+  .cta-pair .btn{width:100%;justify-content:center}
+  .footer{padding-bottom:136px!important}
+}
+
 /* ===================== Mobile polish (all pages) ===================== */
 @media (max-width:700px){
   /* footer: room for the floating WhatsApp button */
