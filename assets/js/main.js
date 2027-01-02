@@ -113,10 +113,62 @@ if (form) form.addEventListener('submit', e => {
   const d = new FormData(form);
   const services = d.getAll('service').join(', ') || 'Not sure yet';
   const msg = `Hi! I'd like to check in.\n\nName: ${d.get('name')}\nBusiness: ${d.get('business') || '-'}\nEmail: ${d.get('email') || '-'}\nInterested in: ${services}\n\n${d.get('message') || ''}`;
+  if (e.submitter?.value === 'email') return openEmail(`Website inquiry from ${d.get('name')}`, msg);
   window.open(`https://wa.me/${form.dataset.wa}?text=${encodeURIComponent(msg)}`, '_blank');
 });
 
 document.querySelectorAll('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+
+// Email Inquiry: adds an email button beside every WhatsApp check-in button, on every page
+const MAIL_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/></svg>';
+const MAIL_SUBJECT = 'Website inquiry', MAIL_BODY = "Hi PCFIC! I'd like to ask about your services.";
+const mailTo = () => (document.querySelector('[data-cms-mail]')?.getAttribute('href') || '').replace('mailto:', '') || 'pcficvaservices@gmail.com';
+const mailHref = (subject, body) => 'mailto:' + mailTo() + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body).replaceAll('%0A', '%0D%0A');
+
+// Opens the visitor's email app. If none opens, offers Gmail, Outlook or copying the address.
+function openEmail(subject, body) {
+  let left = false;
+  const gone = () => { left = true; };
+  window.addEventListener('blur', gone, { once: true });
+  window.addEventListener('pagehide', gone, { once: true });
+  location.href = mailHref(subject, body);
+  setTimeout(() => {
+    window.removeEventListener('blur', gone); window.removeEventListener('pagehide', gone);
+    if (!left && !document.hidden) mailSheet(subject, body);
+  }, 1200);
+}
+function mailSheet(subject, body) {
+  document.querySelector('.mail-sheet')?.remove();
+  const to = mailTo(), e = encodeURIComponent, d = document.createElement('dialog');
+  d.className = 'mail-sheet'; d.setAttribute('aria-labelledby', 'mail-sheet-title');
+  d.innerHTML = '<button class="ms-close" type="button" aria-label="Close">&times;</button><h3 id="mail-sheet-title">Send us an email</h3><p>Choose where to write your message.</p>' +
+    '<a class="btn btn-primary" target="_blank" rel="noopener" data-go="gmail">Open in Gmail</a><a class="btn btn-outline" target="_blank" rel="noopener" data-go="outlook">Open in Outlook</a>' +
+    '<button class="ms-copy" type="button"></button>';
+  d.querySelector('[data-go=gmail]').href = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + e(to) + '&su=' + e(subject) + '&body=' + e(body);
+  d.querySelector('[data-go=outlook]').href = 'https://outlook.live.com/mail/0/deeplink/compose?to=' + e(to) + '&subject=' + e(subject) + '&body=' + e(body);
+  const copy = d.querySelector('.ms-copy'); copy.textContent = 'Copy ' + to;
+  copy.onclick = () => navigator.clipboard.writeText(to).then(() => { copy.textContent = 'Email address copied'; }, () => { copy.textContent = to; });
+  d.onclick = ev => { if (ev.target === d || ev.target.closest('.ms-close, [data-go]')) d.close(); };
+  d.onclose = () => d.remove();
+  document.body.append(d); d.showModal();
+}
+const mailButton = (cls, label) => {
+  const a = document.createElement('a');
+  a.className = cls; a.href = mailHref(MAIL_SUBJECT, MAIL_BODY); a.dataset.email = ''; a.setAttribute('aria-label', 'Email Inquiry');
+  a.innerHTML = MAIL_ICON + label; return a;
+};
+document.querySelectorAll('a.btn-wa').forEach(wa => {
+  const style = wa.closest('.nav') ? '' : wa.closest('.hero') ? ' btn-white' : wa.closest('.ph, .cta-box, .wa-card, .free-box') ? ' btn-ghost' : ' btn-outline';
+  const mail = mailButton('btn btn-email' + style, '<span>Email Inquiry</span>');
+  if (!wa.closest('.nav, .hero-ctas')) { const pair = document.createElement('div'); pair.className = 'cta-pair'; wa.before(pair); pair.append(wa); }
+  wa.after(mail);
+});
+document.querySelector('.wa-float')?.before(mailButton('mail-float', ''));
+document.addEventListener('click', e => {
+  if (!e.target.closest('[data-email]')) return;
+  e.preventDefault(); document.body.classList.remove('menu-open'); openEmail(MAIL_SUBJECT, MAIL_BODY);
+});
+document.querySelectorAll('.nav a[href="contact.html"], .footer a[href="contact.html"]').forEach(a => { a.textContent = 'Contact Us'; });
 
 // 3D tilt on logo medallions (delegated)
 if (matchMedia('(hover:hover)').matches) {
